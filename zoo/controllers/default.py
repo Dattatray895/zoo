@@ -6,6 +6,7 @@
 
 # ---- example index page ----
 #hksdvfbckljbdsvCSbvkjcsbv;bv;bjvkfhs;bvnk
+#SDVBJgaclBG VNDJLGKKKKKKKKKBVHN FLJS CNVJKLF CNSVKJS
 def index():
     #response.flash = T("Hello World")
     return dict(message=T('Welcome to web2py!'))
