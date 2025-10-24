@@ -1,0 +1,12 @@
+{{extend 'layout.html'}}
+<h2>Contacts</h2>
+<table>
+<tr><th>Name</th><th>Number</th><th>Action</th></tr>
+{{for c in contacts:}}
+<tr>
+    <td>{{=c.name}}</td>
+    <td>{{=c.number}}</td>
+    <td><a href="{{=URL('delete_contact', args=[c.id])}}" onclick="return confirm('Delete?')">Delete</a></td>
+</tr>
+{{pass}}
+</table>

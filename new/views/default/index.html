@@ -1,0 +1,16 @@
+{{extend 'layout.html'}}
+
+<h2>Animal List</h2>
+<ul>
+{{for a in animals:}}
+    <li>
+        <strong>{{=a.animal_name}}</strong> ({{=a.animal_country}})<br>
+        {{if a.photo:}}
+            <img src="{{=URL('download', args=a.photo)}}" width="150">
+        {{else:}}
+            <em>No image</em>
+        {{pass}}
+    </li>
+{{pass}}
+</ul>
+

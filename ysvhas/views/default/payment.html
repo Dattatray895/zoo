@@ -1,0 +1,15 @@
+{{extend 'layout.html'}}
+
+<h2 class="text-center">Payment QR Code</h2>
+
+<p><strong>Bus:</strong> {{=bus.bus_number}}</p>
+<p><strong>Route:</strong> {{=bus.rsource}} → {{=bus.destination}}</p>
+<p><strong>Selected Seats:</strong> {{=selected_seats}}</p>
+<p><strong>Total Price:</strong> ₹{{=total_price}}</p>
+
+<div class="text-center mt-4">
+  <h4>Scan to Pay:</h4>
+  <img src="data:image/png;base64,{{=qr_base64}}" alt="QR Code" width="250">
+  <br><br>
+  <a href="{{=URL('index')}}" class="btn btn-secondary btn-lg">Back to Home</a>
+</div>

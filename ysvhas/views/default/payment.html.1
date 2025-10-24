@@ -1,0 +1,22 @@
+{{extend 'layout.html'}}
+
+<h2>Payment Page</h2>
+
+{{if bus:}}
+    <p>You are booking <strong>Bus {{=bus.bus_number}}</strong>
+       ({{=bus.rsource}} → {{=bus.destination}})</p>
+
+    <form>
+        <label>Name on Card:</label>
+        <input type="text" required><br><br>
+        <label>Card Number:</label>
+        <input type="text" required><br><br>
+        <label>Expiry:</label>
+        <input type="month" required><br><br>
+        <label>CVV:</label>
+        <input type="password" required><br><br>
+        <button type="submit" class="btn btn-primary">Pay Rs.{{=bus.price}}</button>
+    </form>
+{{else:}}
+    <p>No bus selected.</p>
+{{pass}}

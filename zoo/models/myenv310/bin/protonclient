@@ -1,0 +1,10 @@
+#!/opt/web2py-framework/applications/zoo/models/myenv310/bin/python3.10
+# PBR Generated from 'console_scripts'
+
+import sys
+
+from gluon.cmd.cli import main
+
+
+if __name__ == "__main__":
+    sys.exit(main())

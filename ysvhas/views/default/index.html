@@ -1,0 +1,24 @@
+{{extend 'layout.html'}}
+
+<h2>Find Buses</h2>
+{{=form}}
+
+{{if buses:}}
+    <h3>Available Buses:</h3>
+    <ul>
+    {{for bus in buses:}}
+        <li>
+            Bus {{=bus.bus_number}} ({{=bus.rsource}} → {{=bus.destination}}) ||
+             Arriving in: {{=bus.arrival_minutes}} mins
+            <br>
+            {{=bus.route}}
+            <!-- Payment button for each bus -->
+            <a href="{{=URL('select_seat', vars=dict(bus_id=bus.id))}}" class="btn btn-info">
+            Select Seat
+            </a>
+        </li>
+    {{pass}}
+    </ul>
+{{else:}}
+    <p>No buses found for this route.</p>
+{{pass}}

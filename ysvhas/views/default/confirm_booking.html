@@ -1,0 +1,11 @@
+<h2>Booking Confirmation</h2>
+
+<p><strong>Bus:</strong> {{=bus.bus_number}}</p>
+<p><strong>Route:</strong> {{=bus.rsource}} → {{=bus.destination}}</p>
+<p><strong>Selected Seats:</strong> {{=selected_seats}}</p>
+<p><strong>Total Price:</strong> ₹{{=total_price}}</p>
+
+<br>
+<a href="{{=URL('payment')}}" class="btn btn-primary">Pay Now</a>
+<br>
+<a href="{{=URL('index')}}" class="btn btn-secondary">Back to Home</a>

@@ -1,0 +1,16 @@
+{{extend 'layout.html'}}
+
+<style>
+	.main{
+ 		font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+	}
+	.centre-text{
+                margin-left : 590px;
+       }
+</style>
+<h4>you total bill is Rs.{{=total_price}}</h4>
+<h1 class = "main" >THANK YOU FOR VISITING OUR ZOO PLEASE DO VISIT US AGAIN</h1>
+<div class='centre-text' >
+        <a href="{{=URL('information')}}" class="btn btn-info">go to the home page</a>
+</div>
+

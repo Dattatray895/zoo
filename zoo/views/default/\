@@ -1,0 +1,4 @@
+{{extend 'layout.html'}
+
+<h2 class="text-center">WELLCOME TO THE ZOO</h2>
+

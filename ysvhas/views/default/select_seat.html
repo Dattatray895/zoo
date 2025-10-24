@@ -1,0 +1,75 @@
+{{extend 'layout.html'}}
+
+<h2 class="text-center">Select Seats for {{=bus.bus_number}}</h2>
+<h4 class="text-center">{{=bus.rsource}} → {{=bus.destination}}</h4>
+
+<style>
+  .seat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 60px);
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .seat {
+    width: 60px;
+    height: 60px;
+    background-color: #4CAF50;
+    color: white;
+    text-align: center;
+    line-height: 60px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .seat input {
+    display: none;
+  }
+
+  .seat.selected {
+    background-color: #ff9800;
+  }
+
+  .seat.booked {
+    background-color: #f44336;
+    cursor: not-allowed;
+  }
+
+  .seat:hover:not(.booked) {
+    background-color: #45a049;
+  }
+
+  .submit-container {
+    text-align: center;
+    margin-top: 30px;
+  }
+</style>
+
+<form method="post">
+  <div class="seat-grid">
+    {{for seat in seats:}}
+      {{if seat.is_booked:}}
+        <div class="seat booked">{{=seat.seat_number}}</div>
+      {{else:}}
+        <label class="seat">
+          <input type="checkbox" name="seats" value="{{=seat.seat_number}}">
+          {{=seat.seat_number}}
+        </label>
+      {{pass}}
+    {{pass}}
+  </div>
+
+  <div class="submit-container">
+    <input type="submit" value="Proceed to Payment" class="btn btn-success btn-lg">
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll('.seat input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', function() {
+      this.parentElement.classList.toggle('selected', this.checked);
+    });
+  });
+</script>

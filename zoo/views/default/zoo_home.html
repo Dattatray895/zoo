@@ -1,0 +1,30 @@
+{{extend 'layout.html'}}
+
+<h2>Zoo Entry</h2>
+<div style="display: flex; gap: 30px; 
+	    height: 250px;
+            width: 200px;">
+    {{=form}}
+</div>
+    {{if adult_num:}}
+    <p> you have selected {{=adult_num}} adults</p>
+    {{else:}}
+    {{pass}}
+    {{if child_num:}}
+    <p> you have selected {{=child_num}} child</p>
+    {{else:}}
+    {{pass}}
+
+<div>
+	<form>
+		<input type=radio name="a" value="yes">
+		<label>10-12</label><br>
+		<input type=radio name="b" value="yes">
+                <label>12-2</label>
+                <input type=radio name="c" value="yes">
+                <label>2-4</label>
+                <input type=radio name="d" value="yes">
+                <label>4-6</label>
+	</form>
+</div>
+<a href="{{=URL('payment')}}" class="btn btn-primary">Pay Now</a>

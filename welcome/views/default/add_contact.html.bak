@@ -1,0 +1,5 @@
+{{extend 'layout.html'}}
+<h1>This is the default/add_contact.html template</h1>
+{{=form}}
+
+<a href="{{=URL('delete_contact', args=[row.id])}}" onclick="return confirm('Are you sure?')">Delete</a>

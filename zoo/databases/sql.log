@@ -1,0 +1,92 @@
+timestamp: 2025-10-07T10:39:32.907233
+CREATE TABLE "zoo"(
+    "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+    "animal_name" CHAR(512),
+    "animal_country" CHAR(512),
+    "animal_weight" CHAR(512)
+);
+success!
+timestamp: 2025-10-07T10:39:32.919545
+CREATE TABLE "web2py_session_zoo"(
+    "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+    "locked" CHAR(1),
+    "client_ip" CHAR(64),
+    "created_datetime" TIMESTAMP,
+    "modified_datetime" TIMESTAMP,
+    "unique_key" CHAR(64),
+    "session_data" BLOB
+);
+success!
+timestamp: 2025-10-07T10:39:32.926444
+CREATE TABLE "auth_user"(
+    "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+    "first_name" CHAR(128),
+    "last_name" CHAR(128),
+    "email" CHAR(512),
+    "password" CHAR(512),
+    "registration_key" CHAR(512),
+    "reset_password_key" CHAR(512),
+    "registration_id" CHAR(512)
+);
+success!
+timestamp: 2025-10-07T10:39:32.932056
+CREATE TABLE "auth_group"(
+    "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+    "role" CHAR(512),
+    "description" TEXT
+);
+success!
+timestamp: 2025-10-07T10:39:32.938128
+CREATE TABLE "auth_membership"(
+    "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+    "user_id" INTEGER REFERENCES "auth_user" ("id") ON DELETE CASCADE ON UPDATE CASCADE  ,
+    "group_id" INTEGER REFERENCES "auth_group" ("id") ON DELETE CASCADE ON UPDATE CASCADE  
+);
+success!
+timestamp: 2025-10-07T10:39:32.943405
+CREATE TABLE "auth_permission"(
+    "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+    "group_id" INTEGER REFERENCES "auth_group" ("id") ON DELETE CASCADE ON UPDATE CASCADE  ,
+    "name" CHAR(512),
+    "table_name" CHAR(512),
+    "record_id" INTEGER
+);
+success!
+timestamp: 2025-10-07T10:39:32.951603
+CREATE TABLE "auth_event"(
+    "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+    "time_stamp" TIMESTAMP,
+    "client_ip" CHAR(512),
+    "user_id" INTEGER REFERENCES "auth_user" ("id") ON DELETE CASCADE ON UPDATE CASCADE  ,
+    "origin" CHAR(512),
+    "description" TEXT
+);
+success!
+timestamp: 2025-10-07T10:39:32.958883
+CREATE TABLE "auth_cas"(
+    "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+    "user_id" INTEGER REFERENCES "auth_user" ("id") ON DELETE CASCADE ON UPDATE CASCADE  ,
+    "created_on" TIMESTAMP,
+    "service" CHAR(512),
+    "ticket" CHAR(512),
+    "renew" CHAR(1)
+);
+success!
+timestamp: 2025-10-07T12:33:01.322603
+ALTER TABLE "zoo" ADD "summary" CHAR(512);
+success!
+success!
+timestamp: 2025-10-08T13:50:26.850503
+CREATE TABLE "booking"(
+    "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+    "adult_num" INTEGER,
+    "child_num" INTEGER
+);
+success!
+success!
+timestamp: 2025-10-09T12:44:12.421536
+CREATE TABLE "need_data"(
+    "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+    "card_number" INTEGER
+);
+success!

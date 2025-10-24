@@ -1,0 +1,11 @@
+{{extend 'layout.html'}}
+
+<h2>Contacts</h2>
+{{=grid}}
+
+<br>
+<p>
+    <a href="{{=URL('default', 'add_contact')}}">Add New Contact</a>
+    <br>
+    <a href="{{=URL('default', 'list_contacts')}}">Delete Contact</a>
+</p>

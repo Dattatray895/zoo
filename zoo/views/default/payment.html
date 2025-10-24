@@ -1,0 +1,26 @@
+{{extend 'layout.html'}}
+<style>
+       .mt-4{
+            height: 350px;
+            width: 250px;
+            text-align: center;
+	    margin-left : 560px;
+	    border: solid black; 
+        }
+       .child{
+            text : center;
+	    margin-left : 480px;
+       }
+       .centre-text{
+	    margin-left : 600px;
+       }
+
+</style>
+<h1 class="child"> Confirm your payment </h1>
+
+<div class="mt-4">
+{{=form}}
+</div>
+<div class='centre-text' >
+	<a href="{{=URL('information')}}" class="btn btn-info">go to the home page</a>
+</div>

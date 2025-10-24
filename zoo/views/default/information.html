@@ -1,0 +1,18 @@
+{{extend 'layout.html'}}
+<h1> Animal summary </h1>
+{{=form}}
+
+{{ if places: }}
+    <h3> The animals from {{=places[0].animal_country}} : </h3>
+    <ul>
+	{{for place in places:}}
+	<li> {{=place.animal_name}} </li>
+	<li> {{=place.summary}} </li>
+	{{pass}}
+    </ul>
+{{else:}}
+    <p> there are no animals from this country </p>
+{{pass}}
+
+<h2>if you want to vist our zoo</h2>
+<a href="{{=URL('zoo_home')}}" class="btn btn-info">click here</a>
